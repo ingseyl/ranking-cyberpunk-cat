@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rànquing Cyberpunk TCG · Catalunya</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clar i ràpid, com un terminal de consulta de l'escena.
+   IDEA: la ficha de un jugador que sale al teclear su nick, igual que la infografía.
+   PICTURE: la ficha grande con el puesto como cifra principal.
+   COLOUR and TYPE: noche #0B0B10, amarillo #FCEE0A, cian #00E5F0; Oxanium para cifras, Inter para texto.
+   LAYOUT: una columna centrada: buscador, ficha, torneos, nota. */
+:root{color-scheme:dark;--bg:#0B0B10;--panel:#14141C;--line:#2A2A36;--ink:#F2F2F5;--mute:#A6A6B4;--acc:#FCEE0A;--cy:#00E5F0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding:clamp(24px,5vw,56px) max(4vw,16px)}
+.kick{display:flex;align-items:center;gap:10px;font:700 14px Oxanium,sans-serif;letter-spacing:.12em;color:var(--acc)}
+.kick i{display:block;width:32px;height:5px;background:var(--acc)}
+h1{font:800 clamp(34px,7vw,52px)/1.05 Oxanium,sans-serif;margin:10px 0 4px;text-wrap:balance}
+.sub{color:var(--mute);margin:0 0 24px}
+form{display:flex;flex-wrap:wrap;gap:10px}
+input,select,button{font:16px Inter,sans-serif;border-radius:4px}
+input{flex:1 1 240px;min-height:52px;padding:0 16px;background:var(--panel);border:1px solid var(--line);color:var(--ink)}
+select{min-height:52px;padding:0 12px;background:var(--panel);border:1px solid var(--line);color:var(--ink)}
+button{min-height:52px;padding:0 22px;background:var(--acc);color:#0B0B10;border:0;font-weight:700;cursor:pointer}
+input:focus-visible,select:focus-visible,button:focus-visible,.pick:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+.msg{margin:18px 0 0;color:var(--mute)}
+.picks{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pick{min-height:44px;padding:0 14px;background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:600}
+.card{margin-top:26px;background:var(--panel);border:1px solid var(--line);padding:clamp(18px,4vw,30px)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 24px}
+.nick{font:800 clamp(28px,6vw,40px)/1.1 Oxanium,sans-serif;overflow-wrap:anywhere}
+.shop{color:var(--mute)}
+.pos{text-align:right}
+.pos b{display:block;font:800 clamp(52px,12vw,84px)/1 Oxanium,sans-serif;color:var(--acc)}
+.pos span{color:var(--mute);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:22px}
+.st{border-top:2px solid var(--line);padding-top:8px}
+.st b{display:block;font:600 26px Oxanium,sans-serif;font-variant-numeric:tabular-nums;color:var(--cy)}
+.st span{font-size:14px;color:var(--mute)}
+.note{margin:16px 0 0;font-size:15px;color:var(--mute)}
+.st b.up{color:#3DDC84}.st b.down{color:#FF6B7A}
+h2{font:600 20px Oxanium,sans-serif;margin:30px 0 10px;color:var(--acc)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:600;color:var(--mute);font-size:13px;padding:8px 6px;border-bottom:2px solid var(--acc)}
+td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td a{color:var(--ink);text-decoration-color:var(--line)}
+.win{color:var(--acc);font-weight:700}
+.sd{font-size:12px;color:var(--cy);margin-left:6px;white-space:nowrap}
+details{margin-top:34px;color:var(--mute);font-size:14px}
+summary{cursor:pointer;color:var(--ink);font-weight:600;min-height:44px;display:flex;align-items:center}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mute)}.pos{text-align:left}}
+@media(prefers-reduced-motion:no-preference){.card{animation:in .35s ease-out}@keyframes in{from{opacity:0;transform:translateY(8px)}}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="kick"><i></i>CYBERPUNK TCG · CATALUNYA</div>
+  <h1>Rànquing de construït de Catalunya</h1>
+  <p class="sub">Escriu el teu nick de Melee.gg per veure la teva posició, el teu rating i els teus tornejos.</p>
+  <form id="f" autocomplete="off">
+    <label for="q" style="position:absolute;left:-9999px">Nick de Melee</label>
+    <input id="q" type="search" placeholder="El teu nick de Melee" spellcheck="false" autocapitalize="off">
+    <label for="per" style="position:absolute;left:-9999px">Període</label>
+    <select id="per"></select>
+    <button type="submit">Cercar</button>
+  </form>
+  <p class="msg" id="msg">Carregant dades…</p>
+  <div class="picks" id="picks"></div>
+  <section id="res" aria-live="polite"></section>
+  <details>
+    <summary>Com es calcula</summary>
+    <p>Rating tipus Elo (1500 = jugador mitjà), calculat amb totes les partides de construït del període alhora: cada victòria pesa segons la força del rival. Tornejos de Cyberpunk TCG de botigues catalanes publicats a Melee.gg; fora presentacions, prereleases i Sealed. Els byes i els empats intencionals no compten. Per tenir posició calen 5 partides al període. «Respecte al mes anterior» compara amb el rànquing del mes anterior (a «Tots els mesos», amb tot el que s’ha jugat abans de l’últim mes); els dos rànquings poden tenir un nombre diferent de jugadors. Un torneig que no sigui a Melee no hi consta.</p>
+    <p id="fecha"></p>
+  </details>
+</main>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fecha = (s) => s ? s.slice(8, 10) + '/' + s.slice(5, 7) + '/' + s.slice(0, 4) : '';
+const norm = (s) => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
+let D = null;
+
+function porNick(per) {
+  const m = new Map();
+  for (const r of D.jug[per].j) m.set(r[0], r);
+  return m;
+}
+
+function mostrar(nick) {
+  const per = $('per').value;
+  const r = porNick(per).get(nick);
+  $('picks').innerHTML = '';
+  const tor = D.tor.filter((t) => t[0] === nick && (per === 'todos' || t[1].slice(0, 7) === per)).sort((a, b) => b[1].localeCompare(a[1]));
+  const pname = D.periodos.find((p) => p.id === per).nombre.toLowerCase();
+  if (!r) {
+    $('msg').textContent = '';
+    $('res').innerHTML = `<div class="card"><div class="nick">${esc(nick)}</div><p class="note">No té partides de construït al període «${esc(pname)}». Prova amb «Tots els mesos».</p></div>`;
+    return;
+  }
+  const [n, pos, rating, v, d, e, nt, tit, top4, sdg, sd, tienda, ciudad, pPrev, rPrev, nPrev] = r;
+  const total = D.jug[per].total;
+  const partidos = v + d + e;
+  const rec = `${v}-${d}` + (e ? `-${e}` : '');
+  const posHtml = pos
+    ? `<div class="pos"><b>${pos}.º</b><span>de ${total} jugadors</span></div>`
+    : `<div class="pos"><b>—</b><span>sense posició</span></div>`;
+  const ref = D.jug[per].ref || '';
+  const lbl = ref;
+  const sig = (x) => x > 0 ? '+' + x : String(x);
+  let comp;
+  if (pPrev) {
+    const dp = pos ? pPrev - pos : null, dr = pos ? rating - rPrev : null;
+    const cls = (x) => x > 0 ? 'up' : x < 0 ? 'down' : '';
+    comp = `<div class="grid">
+      <div class="st"><b>${pPrev}.º</b><span>posició (de ${D.jug[per].total_prev})</span></div>
+      <div class="st"><b>${rPrev}</b><span>rating</span></div>
+      ${dp !== null ? `<div class="st"><b class="${cls(dp)}">${dp > 0 ? '▲ ' + dp : dp < 0 ? '▼ ' + (-dp) : '='}</b><span>posicions</span></div>
+      <div class="st"><b class="${cls(dr)}">${sig(dr)}</b><span>punts de rating</span></div>` : ''}
+    </div>`;
+  } else {
+    comp = `<p class="note">${nPrev ? `No tenia posició: va jugar ${nPrev} partid${nPrev === 1 ? 'a' : 'es'} i en calien ${D.min}.` : 'No va jugar construït.'}</p>`;
+  }
+  const vs = `<h2>Respecte al mes anterior · ${esc(lbl)}</h2>${comp}`;
+  const nota = pos ? '' : `<p class="note">Porta ${partidos} partid${partidos === 1 ? 'a' : 'es'}: per entrar al rànquing en calen ${D.min}.</p>`;
+  const filas = tor.map((t) => {
+    const nom = `<a href="https://melee.gg/Tournament/View/${encodeURIComponent(t[9])}" target="_blank" rel="noopener">${esc(t[2])}</a>${t[8] ? '<span class="sd">SHOWDOWN</span>' : ''}`;
+    return `<tr><td data-l="Data">${fecha(t[1])}</td><td data-l="Torneig">${nom}<br><span style="color:var(--mute)">${esc(t[3])}</span></td><td class="n${t[7] ? ' win' : ''}" data-l="Posició">${t[4] ?? '—'}${t[4] ? ' de ' + esc(t[5]) : ''}</td><td class="n" data-l="V-D-E">${esc(t[6])}</td></tr>`;
+  }).join('');
+  $('msg').textContent = '';
+  $('res').innerHTML = `<div class="card">
+    <div class="head"><div><div class="nick">${esc(n)}</div><div class="shop">${esc(tienda || '')}${ciudad ? ' · ' + esc(ciudad) : ''} · ${esc(pname)}</div></div>${posHtml}</div>
+    <div class="grid">
+      <div class="st"><b>${pos ? rating : '—'}</b><span>rating</span></div>
+      <div class="st"><b>${rec}</b><span>V-D-E</span></div>
+      <div class="st"><b>${nt}</b><span>tornejos</span></div>
+      <div class="st"><b>${tit}</b><span>títols</span></div>
+      <div class="st"><b>${top4}</b><span>top 4</span></div>
+      <div class="st"><b>${sdg}/${sd}</b><span>showdowns guanyats</span></div>
+    </div>${nota}
+    ${vs}
+    <h2>Els seus tornejos</h2>
+    <table class="stack"><thead><tr><th>Data</th><th>Torneig</th><th class="n">Posició</th><th class="n">V-D-E</th></tr></thead><tbody>${filas}</tbody></table>
+  </div>`;
+}
+
+function buscar() {
+  const q = norm($('q').value);
+  $('res').innerHTML = ''; $('picks').innerHTML = '';
+  if (q.length < 2) { $('msg').textContent = 'Escriu almenys 2 lletres del teu nick.'; return; }
+  const per = $('per').value;
+  const todos = porNick('todos');
+  const nombres = [...todos.keys()];
+  const exacto = nombres.find((x) => norm(x) === q);
+  if (exacto) { mostrar(exacto); return; }
+  const parc = q.length >= 3 ? nombres.filter((x) => norm(x).includes(q)).slice(0, 8) : [];
+  if (!parc.length) { $('msg').textContent = 'No consta cap jugador amb aquest nick en tornejos de construït de Catalunya.'; return; }
+  if (parc.length === 1) { mostrar(parc[0]); return; }
+  $('msg').textContent = 'Quin d’aquests ets?';
+  $('picks').innerHTML = parc.map((x) => `<button type="button" class="pick" data-n="${esc(x)}">${esc(x)}</button>`).join('');
+}
+
+$('f').addEventListener('submit', (ev) => { ev.preventDefault(); if (D) buscar(); });
+$('picks').addEventListener('click', (ev) => { const b = ev.target.closest('.pick'); if (b) mostrar(b.dataset.n); });
+$('per').addEventListener('change', () => { if (D && $('q').value.trim()) buscar(); });
+
+fetch('datos.json').then((r) => r.json()).then((d) => {
+  D = d;
+  $('per').innerHTML = d.periodos.map((p) => `<option value="${esc(p.id)}">${esc(p.nombre)}</option>`).join('');
+  $('msg').textContent = 'Escriu el teu nick i prem Cercar.';
+  $('fecha').textContent = `Dades de Melee.gg llegides el ${fecha(d.datos.slice(0, 10))}; últim torneig inclòs: ${fecha(d.ultimo)}.`;
+}).catch(() => { $('msg').textContent = 'No s’han pogut carregar les dades.'; });
+}
+</script>
+</body>
+</html>
