@@ -156,16 +156,10 @@ body::after{content:"";position:fixed;inset:0;z-index:49;pointer-events:none;bac
 .floor{position:absolute;left:-50%;right:-50%;bottom:-2px;height:260px;z-index:0;pointer-events:none;transform:perspective(320px) rotateX(62deg);transform-origin:bottom;
  background:linear-gradient(transparent 0 calc(100% - 2px),rgba(255,42,109,.55) 0) 0 0/100% 34px,linear-gradient(90deg,transparent 0 calc(100% - 2px),rgba(0,229,240,.45) 0) 0 0/60px 100%;
  -webkit-mask-image:linear-gradient(transparent,#000 70%);mask-image:linear-gradient(transparent,#000 70%)}
-.sun{position:absolute;right:max(4vw,16px);top:clamp(70px,12vw,120px);width:clamp(120px,22vw,260px);aspect-ratio:1;border-radius:50%;z-index:0;pointer-events:none;opacity:.22;
- background:repeating-linear-gradient(180deg,transparent 0 10px,var(--bg) 10px 14px),linear-gradient(var(--acc),var(--pink));filter:blur(.3px)}
 .boot{font:600 13px/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--cy);margin:0 0 14px;opacity:.9}
 .boot b{color:var(--acc);font-weight:600}
 .caret{display:inline-block;width:.6em;height:1em;background:var(--cy);vertical-align:-2px;margin-left:4px}
-h1.neon{position:relative;color:#FFF7B0;text-shadow:0 0 4px #fff,0 0 12px var(--acc),0 0 28px var(--acc),0 0 56px rgba(252,238,10,.55)}
-h1.neon em{color:#C8FDFF;text-shadow:0 0 4px #fff,0 0 12px var(--cy),0 0 30px var(--cy),0 0 60px rgba(0,229,240,.6)}
-h1.neon::before,h1.neon::after{content:attr(data-text);position:absolute;inset:0;pointer-events:none;text-shadow:none;opacity:0}
-h1.neon::before{color:var(--pink);transform:translate(-3px,0)}
-h1.neon::after{color:var(--cy);transform:translate(3px,0)}
+h1.neon{position:relative;color:#FFFBD6;text-shadow:0 0 2px #fff,0 0 8px var(--acc),0 0 18px var(--acc),0 0 36px var(--acc),0 0 72px rgba(252,238,10,.5)}
 .search.hud{clip-path:none}
 .search{position:relative;box-shadow:0 0 0 1px rgba(0,229,240,.08),0 0 40px rgba(0,229,240,.08)}
 .hud{position:relative}
@@ -194,26 +188,22 @@ h2 small{margin-left:-16px}
 .ticker b{color:var(--acc);font-weight:600}
 .ticker em{font-style:normal;color:var(--pink)}
 @media(prefers-reduced-motion:no-preference){
- h1.neon{animation:flick 6s infinite}
- h1.neon em{animation:flick2 4.3s infinite}
- h1.neon::before{animation:gl1 5.5s infinite steps(1)}
- h1.neon::after{animation:gl2 5.5s infinite steps(1)}
+ h1.neon{animation:flick 5s infinite steps(1)}
+ h1.neon .fl{animation:dead 7s infinite steps(1)}
  .caret{animation:blink 1s steps(1) infinite}
  .floor{animation:run 1.6s linear infinite}
  .ticker div{animation:tick 70s linear infinite}
  .go::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%) -150% 0/200% 100% no-repeat;animation:sheen 4s ease-in-out infinite}
  .pc.p1{animation:pulse 3s ease-in-out infinite}
 }
-@keyframes flick{0%,18%,22%,25%,53%,57%,100%{opacity:1}20%,24%,55%{opacity:.55}}
-@keyframes flick2{0%,40%,44%,46%,100%{opacity:1;text-shadow:0 0 4px #fff,0 0 12px var(--cy),0 0 30px var(--cy),0 0 60px rgba(0,229,240,.6)}42%,45%{opacity:.35;text-shadow:none}}
-@keyframes gl1{0%,88%,100%{opacity:0}89%{opacity:.8;clip-path:inset(10% 0 60% 0);transform:translate(-5px,0)}91%{opacity:.8;clip-path:inset(55% 0 20% 0);transform:translate(4px,0)}93%{opacity:0}}
-@keyframes gl2{0%,88%,100%{opacity:0}90%{opacity:.8;clip-path:inset(30% 0 45% 0);transform:translate(5px,0)}92%{opacity:.8;clip-path:inset(70% 0 5% 0);transform:translate(-4px,0)}94%{opacity:0}}
+@keyframes flick{0%,7%,9%,11%,49%,51%,53%,100%{opacity:1}8%,10%{opacity:.35;text-shadow:none}50%,52%{opacity:.6;text-shadow:0 0 4px var(--acc)}}
+@keyframes dead{0%,30%,33%,36%,100%{opacity:1}31%,34%,35%{opacity:.18;text-shadow:none}}
 @keyframes blink{50%{opacity:0}}
 @keyframes run{to{background-position:0 34px,0 0}}
 @keyframes tick{to{transform:translateX(-50%)}}
 @keyframes sheen{0%,60%{background-position:-150% 0}100%{background-position:250% 0}}
 @keyframes pulse{50%{box-shadow:0 0 0 1px var(--acc),0 0 54px rgba(252,238,10,.38)}}
-@media(max-width:600px){.sun{opacity:.14}.floor{height:180px}}
+@media(max-width:600px){.floor{height:180px}}
 
 @media(prefers-reduced-motion:no-preference){.card{animation:in .35s ease-out}@keyframes in{from{opacity:0;transform:translateY(8px)}}}
 </style>
@@ -233,11 +223,11 @@ h2 small{margin-left:-16px}
 
 <main>
   <div class="hero">
-    <div class="sun"></div><div class="floor"></div>
+    <div class="floor"></div>
     <div class="wrap">
       <p class="boot">&gt; NIGHT_CITY_NET // node: <b>CATALUNYA</b> // mode: CONSTRUÏT<span class="caret"></span></p>
       <span class="kick">RÀNQUING · CYBERPUNK TCG</span>
-      <h1 class="neon" data-text="On estàs a l'escena?">On estàs a <em>l'escena</em>?</h1>
+      <h1 class="neon">On estàs a l'es<span class="fl">c</span>ena?</h1>
       <p class="lead">El rànquing de construït de Cyberpunk TCG a Catalunya, amb tots els tornejos de botigues publicats a Melee.gg. Busca el teu nick i mira la teva posició, el teu rating i els teus tornejos.</p>
       <div class="search hud">
         <form id="f" autocomplete="off" role="search">
