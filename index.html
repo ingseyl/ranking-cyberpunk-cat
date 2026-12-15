@@ -73,7 +73,7 @@ summary{cursor:pointer;color:var(--ink);font-weight:600;min-height:44px;display:
   <section id="res" aria-live="polite"></section>
   <details>
     <summary>Com es calcula</summary>
-    <p>Rating tipus Elo (1500 = jugador mitjà), calculat amb totes les partides de construït del període alhora: cada victòria pesa segons la força del rival. Tornejos de Cyberpunk TCG de botigues catalanes publicats a Melee.gg; fora presentacions, prereleases i Sealed. Els byes i els empats intencionals no compten. Per tenir posició calen 5 partides al període. «Respecte al mes anterior» compara amb el rànquing del mes anterior (a «Tots els mesos», amb tot el que s’ha jugat abans de l’últim mes); els dos rànquings poden tenir un nombre diferent de jugadors. Un torneig que no sigui a Melee no hi consta.</p>
+    <p>Rating tipus Elo (1500 = jugador mitjà), calculat amb totes les partides de construït del període alhora: cada victòria pesa segons la força del rival. Tornejos de Cyberpunk TCG de botigues catalanes publicats a Melee.gg; fora presentacions, prereleases i Sealed. Els byes i els empats intencionals no compten. Per tenir posició calen 5 partides al període. «Respecte al mes anterior» compara amb el rànquing del mes anterior (a «Tots els mesos», amb tot el que s’ha jugat abans de l’últim mes); els dos rànquings poden tenir un nombre diferent de jugadors. Un torneig que no sigui a Melee no hi consta, tret dels que s’han afegit a mà, que surten marcats.</p>
     <p id="fecha"></p>
   </details>
 </main>
@@ -128,7 +128,7 @@ function mostrar(nick) {
   const vs = `<h2>Respecte al mes anterior · ${esc(lbl)}</h2>${comp}`;
   const nota = pos ? '' : `<p class="note">Porta ${partidos} partid${partidos === 1 ? 'a' : 'es'}: per entrar al rànquing en calen ${D.min}.</p>`;
   const filas = tor.map((t) => {
-    const nom = `<a href="https://melee.gg/Tournament/View/${encodeURIComponent(t[9])}" target="_blank" rel="noopener">${esc(t[2])}</a>${t[8] ? '<span class="sd">SHOWDOWN</span>' : ''}`;
+    const nom = (/^\d+$/.test(String(t[9])) ? `<a href="https://melee.gg/Tournament/View/${encodeURIComponent(t[9])}" target="_blank" rel="noopener">${esc(t[2])}</a>` : esc(t[2])) + (t[8] ? '<span class="sd">SHOWDOWN</span>' : '');
     return `<tr><td data-l="Data">${fecha(t[1])}</td><td data-l="Torneig">${nom}<br><span style="color:var(--mute)">${esc(t[3])}</span></td><td class="n${t[7] ? ' win' : ''}" data-l="Posició">${t[4] ?? '—'}${t[4] ? ' de ' + esc(t[5]) : ''}</td><td class="n" data-l="V-D-E">${esc(t[6])}</td></tr>`;
   }).join('');
   $('msg').textContent = '';
