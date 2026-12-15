@@ -146,6 +146,75 @@ details summary{cursor:pointer;color:var(--ink);font-weight:600;min-height:44px;
  .pc{padding:14px}.pc .who{font-size:18px}.pc .rt{flex-wrap:wrap;gap:2px 8px}.pc .rt b{font-size:28px}.pc.p1 .rt b{font-size:38px}
  table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mute)}.pos{text-align:left}
 }
+
+
+/* ===== capa cyberpunk ===== */
+:root{--pink:#FF2A6D}
+body::before{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px);mix-blend-mode:overlay}
+body::after{content:"";position:fixed;inset:0;z-index:49;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.35))}
+.hero{overflow:hidden}
+.floor{position:absolute;left:-50%;right:-50%;bottom:-2px;height:260px;z-index:0;pointer-events:none;transform:perspective(320px) rotateX(62deg);transform-origin:bottom;
+ background:linear-gradient(transparent 0 calc(100% - 2px),rgba(255,42,109,.55) 0) 0 0/100% 34px,linear-gradient(90deg,transparent 0 calc(100% - 2px),rgba(0,229,240,.45) 0) 0 0/60px 100%;
+ -webkit-mask-image:linear-gradient(transparent,#000 70%);mask-image:linear-gradient(transparent,#000 70%)}
+.sun{position:absolute;right:max(4vw,16px);top:clamp(70px,12vw,120px);width:clamp(120px,22vw,260px);aspect-ratio:1;border-radius:50%;z-index:0;pointer-events:none;opacity:.22;
+ background:repeating-linear-gradient(180deg,transparent 0 10px,var(--bg) 10px 14px),linear-gradient(var(--acc),var(--pink));filter:blur(.3px)}
+.boot{font:600 13px/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--cy);margin:0 0 14px;opacity:.9}
+.boot b{color:var(--acc);font-weight:600}
+.caret{display:inline-block;width:.6em;height:1em;background:var(--cy);vertical-align:-2px;margin-left:4px}
+h1.neon{position:relative;color:#FFF7B0;text-shadow:0 0 4px #fff,0 0 12px var(--acc),0 0 28px var(--acc),0 0 56px rgba(252,238,10,.55)}
+h1.neon em{color:#C8FDFF;text-shadow:0 0 4px #fff,0 0 12px var(--cy),0 0 30px var(--cy),0 0 60px rgba(0,229,240,.6)}
+h1.neon::before,h1.neon::after{content:attr(data-text);position:absolute;inset:0;pointer-events:none;text-shadow:none;opacity:0}
+h1.neon::before{color:var(--pink);transform:translate(-3px,0)}
+h1.neon::after{color:var(--cy);transform:translate(3px,0)}
+.search.hud{clip-path:none}
+.search{position:relative;box-shadow:0 0 0 1px rgba(0,229,240,.08),0 0 40px rgba(0,229,240,.08)}
+.hud{position:relative}
+.hud::before,.hud::after{content:"";position:absolute;width:18px;height:18px;pointer-events:none}
+.hud::before{top:-6px;left:-6px;border-top:2px solid var(--cy);border-left:2px solid var(--cy)}
+.hud::after{bottom:-6px;right:-6px;border-bottom:2px solid var(--pink);border-right:2px solid var(--pink)}
+input:focus{border-color:var(--cy);box-shadow:0 0 0 1px var(--cy),0 0 18px rgba(0,229,240,.35);outline:none}
+.go{position:relative;box-shadow:0 0 18px rgba(252,238,10,.45)}
+.go:hover{background:var(--acc);box-shadow:0 0 6px #fff,0 0 26px var(--acc)}
+.per[aria-pressed=true]{box-shadow:0 0 14px rgba(0,229,240,.55)}
+.kpi b{text-shadow:0 0 14px rgba(252,238,10,.55)}
+.kpi{position:relative}
+.kpi::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:40%;background:linear-gradient(90deg,var(--cy),transparent)}
+.pc.p1{box-shadow:0 0 0 1px var(--acc),0 0 34px rgba(252,238,10,.22)}
+.pc .rt b,.row .r{text-shadow:0 0 12px rgba(0,229,240,.45)}
+.pc:hover,.row:hover{box-shadow:inset 3px 0 0 var(--pink)}
+h2{position:relative;padding-left:16px}
+h2::before{content:"";position:absolute;left:0;top:.18em;width:5px;height:.9em;background:var(--pink);box-shadow:0 0 12px var(--pink)}
+h2 small{margin-left:-16px}
+.tc{position:relative}
+.tc::before{content:"";position:absolute;top:-1px;left:-1px;width:30px;height:2px;background:var(--cy);box-shadow:0 0 10px var(--cy)}
+.tag{box-shadow:0 0 10px rgba(0,229,240,.6)}
+.ticker{overflow:hidden;border-bottom:1px solid var(--line);background:#09090D;font:600 13px/34px ui-monospace,Menlo,Consolas,monospace;color:var(--mute);white-space:nowrap}
+.ticker div{display:inline-block;padding-left:16px}
+.ticker span{margin-right:42px}
+.ticker b{color:var(--acc);font-weight:600}
+.ticker em{font-style:normal;color:var(--pink)}
+@media(prefers-reduced-motion:no-preference){
+ h1.neon{animation:flick 6s infinite}
+ h1.neon em{animation:flick2 4.3s infinite}
+ h1.neon::before{animation:gl1 5.5s infinite steps(1)}
+ h1.neon::after{animation:gl2 5.5s infinite steps(1)}
+ .caret{animation:blink 1s steps(1) infinite}
+ .floor{animation:run 1.6s linear infinite}
+ .ticker div{animation:tick 70s linear infinite}
+ .go::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%) -150% 0/200% 100% no-repeat;animation:sheen 4s ease-in-out infinite}
+ .pc.p1{animation:pulse 3s ease-in-out infinite}
+}
+@keyframes flick{0%,18%,22%,25%,53%,57%,100%{opacity:1}20%,24%,55%{opacity:.55}}
+@keyframes flick2{0%,40%,44%,46%,100%{opacity:1;text-shadow:0 0 4px #fff,0 0 12px var(--cy),0 0 30px var(--cy),0 0 60px rgba(0,229,240,.6)}42%,45%{opacity:.35;text-shadow:none}}
+@keyframes gl1{0%,88%,100%{opacity:0}89%{opacity:.8;clip-path:inset(10% 0 60% 0);transform:translate(-5px,0)}91%{opacity:.8;clip-path:inset(55% 0 20% 0);transform:translate(4px,0)}93%{opacity:0}}
+@keyframes gl2{0%,88%,100%{opacity:0}90%{opacity:.8;clip-path:inset(30% 0 45% 0);transform:translate(5px,0)}92%{opacity:.8;clip-path:inset(70% 0 5% 0);transform:translate(-4px,0)}94%{opacity:0}}
+@keyframes blink{50%{opacity:0}}
+@keyframes run{to{background-position:0 34px,0 0}}
+@keyframes tick{to{transform:translateX(-50%)}}
+@keyframes sheen{0%,60%{background-position:-150% 0}100%{background-position:250% 0}}
+@keyframes pulse{50%{box-shadow:0 0 0 1px var(--acc),0 0 54px rgba(252,238,10,.38)}}
+@media(max-width:600px){.sun{opacity:.14}.floor{height:180px}}
+
 @media(prefers-reduced-motion:no-preference){.card{animation:in .35s ease-out}@keyframes in{from{opacity:0;transform:translateY(8px)}}}
 </style>
 </head>
@@ -160,14 +229,17 @@ details summary{cursor:pointer;color:var(--ink);font-weight:600;min-height:44px;
     </nav>
   </div>
 </header>
+<div class="ticker" aria-hidden="true"><div id="tick"></div></div>
 
 <main>
   <div class="hero">
+    <div class="sun"></div><div class="floor"></div>
     <div class="wrap">
-      <span class="kick">CONSTRUÏT · CATALUNYA</span>
-      <h1>On estàs a <em>l'escena</em>?</h1>
+      <p class="boot">&gt; NIGHT_CITY_NET // node: <b>CATALUNYA</b> // mode: CONSTRUÏT<span class="caret"></span></p>
+      <span class="kick">RÀNQUING · CYBERPUNK TCG</span>
+      <h1 class="neon" data-text="On estàs a l'escena?">On estàs a <em>l'escena</em>?</h1>
       <p class="lead">El rànquing de construït de Cyberpunk TCG a Catalunya, amb tots els tornejos de botigues publicats a Melee.gg. Busca el teu nick i mira la teva posició, el teu rating i els teus tornejos.</p>
-      <div class="search">
+      <div class="search hud">
         <form id="f" autocomplete="off" role="search">
           <label for="q" class="sr">Nick de Melee</label>
           <input id="q" type="search" placeholder="El teu nick de Melee.gg" spellcheck="false" autocapitalize="off" enterkeyhint="search">
@@ -346,7 +418,17 @@ function buscar() {
   $('picks').innerHTML = parc.map((x) => `<button type="button" class="pick" data-n="${esc(x)}">${esc(x)}</button>`).join('');
 }
 
-function pintar() { pintarPeriodos(); pintarKpis(); pintarTop(); pintarTorneos(); }
+function pintarTicker() {
+  const m = new Map();
+  for (const t of D.tor) { const x = m.get(t[9]) || {f: t[1], n: t[2], s: t[3], sd: t[8], w: null}; if (t[7]) x.w = t[0]; m.set(t[9], x); }
+  const ts = [...m.values()].sort((a, b) => b.f.localeCompare(a.f)).slice(0, 12);
+  const k = $('kpis').querySelectorAll('b');
+  const items = [`<span><em>///</em> SISTEMA EN LÍNIA · ${k[0] ? k[0].textContent : ''} TORNEJOS · ${k[1] ? k[1].textContent : ''} JUGADORS · ${k[2] ? k[2].textContent : ''} BOTIGUES</span>`]
+    .concat(ts.map((t) => `<span><em>▲</em> ${corta(t.f)} ${esc(t.s).toUpperCase()}${t.sd ? ' · SHOWDOWN' : ''} · ${t.w ? 'GUANYA <b>' + esc(t.w) + '</b>' : esc(t.n)}</span>`));
+  $('tick').innerHTML = items.join('') + items.join('');
+}
+
+function pintar() { pintarPeriodos(); pintarKpis(); pintarTop(); pintarTorneos(); pintarTicker(); }
 
 $('f').addEventListener('submit', (ev) => { ev.preventDefault(); if (D) buscar(); });
 document.addEventListener('click', (ev) => {
