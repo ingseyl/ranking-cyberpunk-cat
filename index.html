@@ -4,32 +4,111 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rànquing Cyberpunk TCG · Catalunya</title>
+<meta name="description" content="Rànquing de construït de Cyberpunk TCG a Catalunya: busca el teu nick de Melee.gg i mira la teva posició, el teu rating i els teus tornejos.">
+<meta property="og:title" content="Rànquing de construït · Cyberpunk TCG Catalunya">
+<meta property="og:description" content="Busca el teu nick de Melee.gg i mira com vas a l'escena catalana.">
+<meta name="theme-color" content="#0B0B10">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: clar i ràpid, com un terminal de consulta de l'escena.
-   IDEA: la ficha de un jugador que sale al teclear su nick, igual que la infografía.
-   PICTURE: la ficha grande con el puesto como cifra principal.
-   COLOUR and TYPE: noche #0B0B10, amarillo #FCEE0A, cian #00E5F0; Oxanium para cifras, Inter para texto.
-   LAYOUT: una columna centrada: buscador, ficha, torneos, nota. */
-:root{color-scheme:dark;--bg:#0B0B10;--panel:#14141C;--line:#2A2A36;--ink:#F2F2F5;--mute:#A6A6B4;--acc:#FCEE0A;--cy:#00E5F0}
+:root{color-scheme:dark;--bg:#0B0B10;--panel:#14141C;--panel2:#1A1A24;--line:#2A2A36;--ink:#F2F2F5;--mute:#A6A6B4;--acc:#FCEE0A;--cy:#00E5F0;--up:#3DDC84;--down:#FF6B7A;--cut:14px}
 *{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-.wrap{max-width:760px;margin:0 auto;padding:clamp(24px,5vw,56px) max(4vw,16px)}
-.kick{display:flex;align-items:center;gap:10px;font:700 14px Oxanium,sans-serif;letter-spacing:.12em;color:var(--acc)}
-.kick i{display:block;width:32px;height:5px;background:var(--acc)}
-h1{font:800 clamp(34px,7vw,52px)/1.05 Oxanium,sans-serif;margin:10px 0 4px;text-wrap:balance}
-.sub{color:var(--mute);margin:0 0 24px}
-form{display:flex;flex-wrap:wrap;gap:10px}
-input,select,button{font:16px Inter,sans-serif;border-radius:4px}
-input{flex:1 1 240px;min-height:52px;padding:0 16px;background:var(--panel);border:1px solid var(--line);color:var(--ink)}
-select{min-height:52px;padding:0 12px;background:var(--panel);border:1px solid var(--line);color:var(--ink)}
-button{min-height:52px;padding:0 22px;background:var(--acc);color:#0B0B10;border:0;font-weight:700;cursor:pointer}
-input:focus-visible,select:focus-visible,button:focus-visible,.pick:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
-.msg{margin:18px 0 0;color:var(--mute)}
-.picks{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:max(4vw,16px)}
+.sr{position:absolute;left:-9999px}
+/* barra */
+.top{position:sticky;top:0;z-index:5;background:rgba(11,11,16,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:58px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 15px Oxanium,sans-serif;letter-spacing:.1em}
+.brand i{display:block;width:26px;height:5px;background:var(--acc)}
+.brand b{color:var(--acc)}
+nav{display:flex;gap:4px}
+nav a{font:600 14px Inter,sans-serif;text-decoration:none;color:var(--mute);padding:8px 10px;border-radius:4px}
+nav a:hover,nav a[aria-current]{color:var(--ink);background:var(--panel)}
+/* portada */
+.hero{position:relative;padding:clamp(36px,8vw,84px) 0 clamp(28px,5vw,44px);background:
+ linear-gradient(transparent 0 calc(100% - 1px),rgba(0,229,240,.07) 0) 0 0/100% 32px,
+ linear-gradient(90deg,transparent 0 calc(100% - 1px),rgba(0,229,240,.07) 0) 0 0/32px 100%;}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:120px;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+.kick{display:inline-flex;align-items:center;gap:8px;font:700 13px Oxanium,sans-serif;letter-spacing:.14em;color:var(--bg);background:var(--acc);padding:4px 10px;clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+h1{font:800 clamp(40px,8.5vw,80px)/.98 Oxanium,sans-serif;margin:16px 0 12px;letter-spacing:-.01em;text-wrap:balance}
+h1 em{font-style:normal;color:var(--acc)}
+.lead{color:var(--mute);font-size:clamp(16px,2.2vw,19px);max-width:560px;margin:0 0 26px}
+.search{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--acc);padding:14px;max-width:720px;clip-path:polygon(0 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%)}
+form{display:flex;gap:10px}
+input,button{font:16px Inter,sans-serif;border-radius:4px}
+input{flex:1;min-height:54px;padding:0 16px;background:var(--bg);border:1px solid var(--line);color:var(--ink)}
+input::placeholder{color:#6E6E80}
+button{cursor:pointer}
+.go{min-height:54px;padding:0 24px;background:var(--acc);color:var(--bg);border:0;font:800 16px Oxanium,sans-serif;letter-spacing:.06em}
+.go:hover{background:#fff}
+.pers{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.per{min-height:40px;padding:0 14px;background:transparent;color:var(--mute);border:1px solid var(--line);font-weight:600;font-size:14px}
+.per[aria-pressed=true]{color:var(--bg);background:var(--cy);border-color:var(--cy)}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+.msg{margin:14px 0 0;color:var(--mute);font-size:15px;min-height:1.5em}
+.picks{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .pick{min-height:44px;padding:0 14px;background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:600}
-.card{margin-top:26px;background:var(--panel);border:1px solid var(--line);padding:clamp(18px,4vw,30px)}
+/* cifras */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:clamp(24px,4vw,36px)}
+.kpi{background:var(--bg);padding:16px 18px}
+.kpi b{display:block;font:800 clamp(30px,5vw,44px)/1 Oxanium,sans-serif;color:var(--acc);font-variant-numeric:tabular-nums}
+.kpi span{font-size:14px;color:var(--mute)}
+.upd{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;color:var(--mute)}
+.upd i{width:8px;height:8px;border-radius:50%;background:var(--up);box-shadow:0 0 0 3px rgba(61,220,132,.2)}
+/* secciones */
+section.blk{padding:clamp(34px,6vw,56px) 0 0}
+.sh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+h2{font:800 clamp(24px,4vw,32px)/1.1 Oxanium,sans-serif;margin:0}
+h2 small{display:block;font:500 14px Inter,sans-serif;color:var(--mute);margin-top:4px}
+.lnk{font-weight:600;font-size:14px;color:var(--cy);background:none;border:0;padding:6px 0;text-decoration:underline;text-underline-offset:3px}
+/* podio */
+.podium{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:12px}
+.pc{position:relative;background:var(--panel);border:1px solid var(--line);padding:18px;text-align:left;color:var(--ink);font:inherit;border-radius:0;clip-path:polygon(0 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%);transition:border-color .15s}
+.pc:hover{border-color:var(--cy)}
+.pc .n{font:800 15px Oxanium,sans-serif;color:var(--bg);background:var(--acc);display:inline-block;padding:2px 9px;letter-spacing:.06em}
+.pc:not(.p1) .n{background:var(--ink)}
+.pc .who{display:block;font:800 clamp(20px,3vw,26px)/1.15 Oxanium,sans-serif;margin:12px 0 2px;overflow-wrap:anywhere}
+.pc .shop{display:block;font-size:13px;color:var(--mute)}
+.pc .rt{display:flex;align-items:baseline;gap:10px;margin-top:14px}
+.pc .rt b{font:800 34px/1 Oxanium,sans-serif;color:var(--cy);font-variant-numeric:tabular-nums}
+.pc .rt span{font-size:14px;color:var(--mute)}
+.pc.p1{border-color:var(--acc);background:linear-gradient(135deg,rgba(252,238,10,.10),var(--panel) 55%)}
+.pc.p1 .rt b{font-size:44px}
+/* tabla top */
+.list{margin-top:12px;border-top:2px solid var(--acc)}
+.row{display:grid;grid-template-columns:40px minmax(0,1fr) 90px 76px;gap:10px;align-items:center;width:100%;min-height:52px;padding:6px 8px;background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--ink);font:inherit;text-align:left}
+.row:hover{background:var(--panel)}
+.row .p{font:800 18px Oxanium,sans-serif;color:#6E6E80}
+.row .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .nm small{display:block;font-weight:400;font-size:12px;color:var(--mute);overflow:hidden;text-overflow:ellipsis}
+.row .rec{text-align:right;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.row .r{text-align:right;font:700 18px Oxanium,sans-serif;color:var(--cy);font-variant-numeric:tabular-nums}
+.bar{grid-column:2/-1;height:3px;background:var(--panel2);margin-top:-2px}
+.bar i{display:block;height:100%;background:var(--cy);opacity:.55}
+/* torneos */
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.tc{background:var(--panel);border:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:6px;text-decoration:none}
+a.tc:hover{border-color:var(--cy)}
+.tc .d{font:700 13px Oxanium,sans-serif;color:var(--mute);letter-spacing:.06em}
+.tc .t{font-weight:700;line-height:1.3}
+.tc .s{font-size:13px;color:var(--mute)}
+.tc .w{margin-top:auto;padding-top:8px;border-top:1px solid var(--line);font-size:14px}
+.tc .w b{color:var(--acc)}
+.tag{display:inline-block;font:700 11px Oxanium,sans-serif;letter-spacing:.08em;color:var(--bg);background:var(--cy);padding:1px 6px;margin-left:6px;vertical-align:2px}
+/* accesos */
+.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.lc{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--panel);border:1px solid var(--line);padding:22px;text-decoration:none;clip-path:polygon(0 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%)}
+.lc:hover{border-color:var(--acc)}
+.lc b{display:block;font:800 22px Oxanium,sans-serif}
+.lc span{font-size:14px;color:var(--mute)}
+.lc em{font:800 28px Oxanium,sans-serif;color:var(--acc);font-style:normal}
+/* ficha */
+#res:empty{display:none}
+.card{margin-top:22px;background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--acc);padding:clamp(18px,4vw,30px)}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 24px}
 .nick{font:800 clamp(28px,6vw,40px)/1.1 Oxanium,sans-serif;overflow-wrap:anywhere}
 .shop{color:var(--mute)}
@@ -40,9 +119,9 @@ input:focus-visible,select:focus-visible,button:focus-visible,.pick:focus-visibl
 .st{border-top:2px solid var(--line);padding-top:8px}
 .st b{display:block;font:600 26px Oxanium,sans-serif;font-variant-numeric:tabular-nums;color:var(--cy)}
 .st span{font-size:14px;color:var(--mute)}
+.st b.up{color:var(--up)}.st b.down{color:var(--down)}
 .note{margin:16px 0 0;font-size:15px;color:var(--mute)}
-.st b.up{color:#3DDC84}.st b.down{color:#FF6B7A}
-h2{font:600 20px Oxanium,sans-serif;margin:30px 0 10px;color:var(--acc)}
+.card h3{font:700 19px Oxanium,sans-serif;margin:30px 0 10px;color:var(--acc)}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th{text-align:left;font-weight:600;color:var(--mute);font-size:13px;padding:8px 6px;border-bottom:2px solid var(--acc)}
 td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -50,67 +129,172 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 td a{color:var(--ink);text-decoration-color:var(--line)}
 .win{color:var(--acc);font-weight:700}
 .sd{font-size:12px;color:var(--cy);margin-left:6px;white-space:nowrap}
-details{margin-top:34px;color:var(--mute);font-size:14px}
-summary{cursor:pointer;color:var(--ink);font-weight:600;min-height:44px;display:flex;align-items:center}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mute)}.pos{text-align:left}}
+.close{float:right;background:none;border:1px solid var(--line);color:var(--mute);min-height:36px;padding:0 12px;font-size:14px}
+/* pie */
+footer{margin-top:clamp(44px,7vw,72px);border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute);font-size:14px}
+details summary{cursor:pointer;color:var(--ink);font-weight:600;min-height:44px;display:flex;align-items:center}
+@media(max-width:760px){
+ nav a{padding:8px 7px;font-size:13px}
+ .podium{grid-template-columns:1fr 1fr}.pc.p1{grid-column:1/-1}
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .links{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+ .brand span{display:none}
+ form{flex-wrap:wrap}.go{flex:1 1 100%}
+ .row{grid-template-columns:32px minmax(0,1fr) 64px;}.row .rec{display:none}
+ .pc{padding:14px}.pc .who{font-size:18px}.pc .rt{flex-wrap:wrap;gap:2px 8px}.pc .rt b{font-size:28px}.pc.p1 .rt b{font-size:38px}
+ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mute)}.pos{text-align:left}
+}
 @media(prefers-reduced-motion:no-preference){.card{animation:in .35s ease-out}@keyframes in{from{opacity:0;transform:translateY(8px)}}}
 </style>
 </head>
 <body>
-<main class="wrap">
-  <div class="kick"><i></i>CYBERPUNK TCG · CATALUNYA</div>
-  <h1>Rànquing de construït de Catalunya</h1>
-  <p class="sub">Escriu el teu nick de Melee.gg per veure la teva posició, el teu rating i els teus tornejos. <a href="infografia.html" style="color:var(--acc)">Veure la infografia del mes</a> · <a href="historic.html" style="color:var(--acc)">Històric: com anem</a></p>
-  <form id="f" autocomplete="off">
-    <label for="q" style="position:absolute;left:-9999px">Nick de Melee</label>
-    <input id="q" type="search" placeholder="El teu nick de Melee" spellcheck="false" autocapitalize="off">
-    <label for="per" style="position:absolute;left:-9999px">Període</label>
-    <select id="per"></select>
-    <button type="submit">Cercar</button>
-  </form>
-  <p class="msg" id="msg">Carregant dades…</p>
-  <div class="picks" id="picks"></div>
-  <section id="res" aria-live="polite"></section>
-  <details>
-    <summary>Com es calcula</summary>
-    <p>Rating tipus Elo (1500 = jugador mitjà), calculat amb totes les partides de construït del període alhora: cada victòria pesa segons la força del rival. Tornejos de Cyberpunk TCG de botigues catalanes publicats a Melee.gg; fora presentacions, prereleases i Sealed. Els byes i els empats intencionals no compten. Per tenir posició calen 5 partides al període. «Respecte al mes anterior» compara amb el rànquing del mes anterior (a «Tots els mesos», amb tot el que s’ha jugat abans de l’últim mes); els dos rànquings poden tenir un nombre diferent de jugadors. Un torneig que no sigui a Melee no hi consta, tret dels que s’han afegit a mà, que surten marcats.</p>
-    <p id="fecha"></p>
-  </details>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><i></i><span>CYBERPUNK TCG ·&nbsp;</span><b>CAT</b></a>
+    <nav aria-label="Seccions">
+      <a href="./" aria-current="page">Rànquing</a>
+      <a href="infografia.html">Infografia</a>
+      <a href="historic.html">Històric</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <span class="kick">CONSTRUÏT · CATALUNYA</span>
+      <h1>On estàs a <em>l'escena</em>?</h1>
+      <p class="lead">El rànquing de construït de Cyberpunk TCG a Catalunya, amb tots els tornejos de botigues publicats a Melee.gg. Busca el teu nick i mira la teva posició, el teu rating i els teus tornejos.</p>
+      <div class="search">
+        <form id="f" autocomplete="off" role="search">
+          <label for="q" class="sr">Nick de Melee</label>
+          <input id="q" type="search" placeholder="El teu nick de Melee.gg" spellcheck="false" autocapitalize="off" enterkeyhint="search">
+          <button class="go" type="submit">CERCAR</button>
+        </form>
+        <div class="pers" id="pers" role="group" aria-label="Període"></div>
+      </div>
+      <p class="msg" id="msg" aria-live="polite">Carregant dades…</p>
+      <div class="picks" id="picks"></div>
+      <section id="res" aria-live="polite"></section>
+      <div class="kpis" id="kpis" aria-label="Xifres del període"></div>
+      <p class="upd" id="upd"></p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section class="blk" id="top">
+      <div class="sh"><h2>Qui mana <small id="topsub"></small></h2><button class="lnk" type="button" id="mas">Veure'ls tots</button></div>
+      <div class="podium" id="podium"></div>
+      <div class="list" id="list"></div>
+    </section>
+
+    <section class="blk" id="ult">
+      <div class="sh"><h2>Últims tornejos <small>Guanyador de cadascun</small></h2></div>
+      <div class="tgrid" id="tors"></div>
+    </section>
+
+    <section class="blk">
+      <div class="links">
+        <a class="lc" href="infografia.html"><div><b>Infografia del mes</b><span>El rànquing en una imatge per compartir</span></div><em>→</em></a>
+        <a class="lc" href="historic.html"><div><b>Com anem</b><span>L'escena mes a mes des del setembre</span></div><em>→</em></a>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <details>
+        <summary>Com es calcula</summary>
+        <p>Rating tipus Elo (1500 = jugador mitjà), calculat amb totes les partides de construït del període alhora: cada victòria pesa segons la força del rival. Tornejos de Cyberpunk TCG de botigues catalanes publicats a Melee.gg; fora presentacions, prereleases i Sealed. Els byes i els empats intencionals no compten. Per tenir posició calen 5 partides al període. «Respecte al mes anterior» compara amb el rànquing del mes anterior (a «Tots els mesos», amb tot el que s’ha jugat abans de l’últim mes); els dos rànquings poden tenir un nombre diferent de jugadors. Un torneig que no sigui a Melee no hi consta, tret dels que s’han afegit a mà, que surten marcats.</p>
+      </details>
+      <p id="fecha"></p>
+    </div>
+  </footer>
 </main>
+
 <script>
 {
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fecha = (s) => s ? s.slice(8, 10) + '/' + s.slice(5, 7) + '/' + s.slice(0, 4) : '';
+const corta = (s) => s ? s.slice(8, 10) + '/' + s.slice(5, 7) : '';
 const norm = (s) => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
-let D = null;
+const rec = (v, d, e) => `${v}-${d}` + (e ? `-${e}` : '');
+let D = null, PER = null, TODOS = false;
 
-function porNick(per) {
+const enPer = (t, per) => per === 'todos' || t[1].slice(0, 7) === per;
+const parcial = (per) => per !== 'todos' && D.ultimo.slice(0, 7) === per && +D.ultimo.slice(8, 10) < 28;
+const nombre = (per) => D.periodos.find((p) => p.id === per).nombre;
+function porNick(per) { const m = new Map(); for (const r of D.jug[per].j) m.set(r[0], r); return m; }
+
+function pintarPeriodos() {
+  $('pers').innerHTML = D.periodos.map((p) => `<button type="button" class="per" data-p="${esc(p.id)}" aria-pressed="${p.id === PER}">${esc(p.nombre)}${parcial(p.id) ? ' · fins al ' + corta(D.ultimo) : ''}</button>`).join('');
+}
+
+function pintarKpis() {
+  const ts = D.tor.filter((t) => enPer(t, PER));
+  const ids = new Set(ts.map((t) => t[9])), sd = new Set(ts.filter((t) => t[8]).map((t) => t[9]));
+  const k = [[ids.size, 'tornejos'], [new Set(ts.map((t) => t[0])).size, 'jugadors'], [new Set(ts.map((t) => t[3])).size, 'botigues'], [sd.size, 'showdowns']];
+  $('kpis').innerHTML = k.map(([v, l]) => `<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join('');
+  $('upd').innerHTML = `<i></i>Actualitzat el ${fecha(D.datos.slice(0, 10))} · últim torneig del ${fecha(D.ultimo)}`;
+}
+
+function pintarTop() {
+  const j = D.jug[PER].j.filter((r) => r[1]);
+  $('topsub').textContent = `${nombre(PER)}${parcial(PER) ? ' (fins al ' + corta(D.ultimo) + ')' : ''} · ${D.jug[PER].total} jugadors amb posició`;
+  $('podium').innerHTML = j.slice(0, 3).map((r) => `<button type="button" class="pc p${r[1]}" data-n="${esc(r[0])}">
+    <span class="n">${r[1]}.º</span><span class="who">${esc(r[0])}</span><span class="shop">${esc(r[11] || '')}</span>
+    <span class="rt"><b>${r[2]}</b><span>${rec(r[3], r[4], r[5])} · ${r[6]} torn.</span></span></button>`).join('');
+  const resto = j.slice(3, TODOS ? j.length : 10);
+  const max = j[0] ? j[0][2] : 1, min = j.length ? j[j.length - 1][2] : 0;
+  $('list').innerHTML = resto.map((r) => `<button type="button" class="row" data-n="${esc(r[0])}">
+    <span class="p">${r[1]}</span><span class="nm">${esc(r[0])}<small>${esc(r[11] || '')}</small></span>
+    <span class="rec">${rec(r[3], r[4], r[5])}</span><span class="r">${r[2]}</span>
+    <span class="bar"><i style="width:${Math.max(4, Math.round(100 * (r[2] - min) / Math.max(1, max - min)))}%"></i></span></button>`).join('');
+  $('mas').textContent = TODOS ? 'Només el top 10' : `Veure'ls tots (${j.length})`;
+  $('mas').hidden = j.length <= 10;
+}
+
+function pintarTorneos() {
   const m = new Map();
-  for (const r of D.jug[per].j) m.set(r[0], r);
-  return m;
+  for (const t of D.tor) {
+    if (!enPer(t, PER)) continue;
+    const x = m.get(t[9]) || {id: t[9], f: t[1], n: t[2], s: t[3], j: t[5], sd: t[8], w: null};
+    if (t[7]) x.w = t[0];
+    m.set(t[9], x);
+  }
+  const ts = [...m.values()].sort((a, b) => b.f.localeCompare(a.f) || (b.j || 0) - (a.j || 0)).slice(0, 6);
+  $('tors').innerHTML = ts.map((t) => {
+    const link = /^\d+$/.test(String(t.id));
+    const tag = link ? 'a' : 'div';
+    const href = link ? ` href="https://melee.gg/Tournament/View/${encodeURIComponent(t.id)}" target="_blank" rel="noopener"` : '';
+    return `<${tag} class="tc"${href}><span class="d">${fecha(t.f)}</span><span class="t">${esc(t.n)}${t.sd ? '<span class="tag">SHOWDOWN</span>' : ''}</span>
+      <span class="s">${esc(t.s)}${t.j ? ' · ' + t.j + ' jugadors' : ''}</span><span class="w">${t.w ? 'Guanya <b>' + esc(t.w) + '</b>' : 'Guanyador: no consta'}</span></${tag}>`;
+  }).join('');
 }
 
 function mostrar(nick) {
-  const per = $('per').value;
+  const per = PER;
   const r = porNick(per).get(nick);
   $('picks').innerHTML = '';
-  const tor = D.tor.filter((t) => t[0] === nick && (per === 'todos' || t[1].slice(0, 7) === per)).sort((a, b) => b[1].localeCompare(a[1]));
-  const pname = D.periodos.find((p) => p.id === per).nombre.toLowerCase();
+  $('q').value = nick;
+  const tor = D.tor.filter((t) => t[0] === nick && enPer(t, per)).sort((a, b) => b[1].localeCompare(a[1]));
+  const pname = (nombre(per) + (parcial(per) ? ' (fins al ' + corta(D.ultimo) + ')' : '')).toLowerCase();
+  $('msg').textContent = '';
   if (!r) {
-    $('msg').textContent = '';
-    $('res').innerHTML = `<div class="card"><div class="nick">${esc(nick)}</div><p class="note">No té partides de construït al període «${esc(pname)}». Prova amb «Tots els mesos».</p></div>`;
+    $('res').innerHTML = `<div class="card"><button type="button" class="close" data-x>Tancar</button><div class="nick">${esc(nick)}</div><p class="note">No té partides de construït al període «${esc(pname)}». Prova amb «Tots els mesos».</p></div>`;
+    $('res').scrollIntoView({block: 'start'});
     return;
   }
   const [n, pos, rating, v, d, e, nt, tit, top4, sdg, sd, tienda, ciudad, pPrev, rPrev, nPrev] = r;
   const total = D.jug[per].total;
   const partidos = v + d + e;
-  const rec = `${v}-${d}` + (e ? `-${e}` : '');
   const posHtml = pos
     ? `<div class="pos"><b>${pos}.º</b><span>de ${total} jugadors</span></div>`
     : `<div class="pos"><b>—</b><span>sense posició</span></div>`;
-  const ref = D.jug[per].ref || '';
-  const lbl = ref;
+  const lbl = D.jug[per].ref || '';
   const sig = (x) => x > 0 ? '+' + x : String(x);
   let comp;
   if (pPrev) {
@@ -125,36 +309,34 @@ function mostrar(nick) {
   } else {
     comp = `<p class="note">${nPrev ? `No tenia posició: va jugar ${nPrev} partid${nPrev === 1 ? 'a' : 'es'} i en calien ${D.min}.` : 'No va jugar construït.'}</p>`;
   }
-  const vs = `<h2>Respecte al mes anterior · ${esc(lbl)}</h2>${comp}`;
   const nota = pos ? '' : `<p class="note">Porta ${partidos} partid${partidos === 1 ? 'a' : 'es'}: per entrar al rànquing en calen ${D.min}.</p>`;
   const filas = tor.map((t) => {
     const nom = (/^\d+$/.test(String(t[9])) ? `<a href="https://melee.gg/Tournament/View/${encodeURIComponent(t[9])}" target="_blank" rel="noopener">${esc(t[2])}</a>` : esc(t[2])) + (t[8] ? '<span class="sd">SHOWDOWN</span>' : '');
     return `<tr><td data-l="Data">${fecha(t[1])}</td><td data-l="Torneig">${nom}<br><span style="color:var(--mute)">${esc(t[3])}</span></td><td class="n${t[7] ? ' win' : ''}" data-l="Posició">${t[4] ?? '—'}${t[4] ? ' de ' + esc(t[5]) : ''}</td><td class="n" data-l="V-D-E">${esc(t[6])}</td></tr>`;
   }).join('');
-  $('msg').textContent = '';
   $('res').innerHTML = `<div class="card">
+    <button type="button" class="close" data-x>Tancar</button>
     <div class="head"><div><div class="nick">${esc(n)}</div><div class="shop">${esc(tienda || '')}${ciudad ? ' · ' + esc(ciudad) : ''} · ${esc(pname)}</div></div>${posHtml}</div>
     <div class="grid">
       <div class="st"><b>${pos ? rating : '—'}</b><span>rating</span></div>
-      <div class="st"><b>${rec}</b><span>V-D-E</span></div>
+      <div class="st"><b>${rec(v, d, e)}</b><span>V-D-E</span></div>
       <div class="st"><b>${nt}</b><span>tornejos</span></div>
       <div class="st"><b>${tit}</b><span>títols</span></div>
       <div class="st"><b>${top4}</b><span>top 4</span></div>
       <div class="st"><b>${sdg}/${sd}</b><span>showdowns guanyats</span></div>
     </div>${nota}
-    ${vs}
-    <h2>Els seus tornejos</h2>
+    <h3>Respecte al mes anterior · ${esc(lbl)}</h3>${comp}
+    <h3>Els seus tornejos</h3>
     <table class="stack"><thead><tr><th>Data</th><th>Torneig</th><th class="n">Posició</th><th class="n">V-D-E</th></tr></thead><tbody>${filas}</tbody></table>
   </div>`;
+  $('res').scrollIntoView({block: 'start'});
 }
 
 function buscar() {
   const q = norm($('q').value);
   $('res').innerHTML = ''; $('picks').innerHTML = '';
   if (q.length < 2) { $('msg').textContent = 'Escriu almenys 2 lletres del teu nick.'; return; }
-  const per = $('per').value;
-  const todos = porNick('todos');
-  const nombres = [...todos.keys()];
+  const nombres = [...porNick('todos').keys()];
   const exacto = nombres.find((x) => norm(x) === q);
   if (exacto) { mostrar(exacto); return; }
   const parc = q.length >= 3 ? nombres.filter((x) => norm(x).includes(q)).slice(0, 8) : [];
@@ -164,15 +346,24 @@ function buscar() {
   $('picks').innerHTML = parc.map((x) => `<button type="button" class="pick" data-n="${esc(x)}">${esc(x)}</button>`).join('');
 }
 
+function pintar() { pintarPeriodos(); pintarKpis(); pintarTop(); pintarTorneos(); }
+
 $('f').addEventListener('submit', (ev) => { ev.preventDefault(); if (D) buscar(); });
-$('picks').addEventListener('click', (ev) => { const b = ev.target.closest('.pick'); if (b) mostrar(b.dataset.n); });
-$('per').addEventListener('change', () => { if (D && $('q').value.trim()) buscar(); });
+document.addEventListener('click', (ev) => {
+  const b = ev.target.closest('[data-n]'); if (b && D) { mostrar(b.dataset.n); return; }
+  const p = ev.target.closest('[data-p]');
+  if (p && D) { PER = p.dataset.p; TODOS = false; pintar(); if ($('res').innerHTML && $('q').value.trim()) mostrar($('q').value.trim()); return; }
+  if (ev.target.closest('[data-x]')) { $('res').innerHTML = ''; $('q').value = ''; $('msg').textContent = ''; }
+});
+$('mas').addEventListener('click', () => { TODOS = !TODOS; pintarTop(); if (!TODOS) $('top').scrollIntoView(); });
 
 fetch('datos.json').then((r) => r.json()).then((d) => {
-  D = d;
-  $('per').innerHTML = d.periodos.map((p) => `<option value="${esc(p.id)}">${esc(p.nombre)}</option>`).join('');
-  $('msg').textContent = 'Escriu el teu nick i prem Cercar.';
+  D = d; PER = d.periodos[0].id;
+  pintar();
+  $('msg').textContent = '';
   $('fecha').textContent = `Dades de Melee.gg llegides el ${fecha(d.datos.slice(0, 10))}; últim torneig inclòs: ${fecha(d.ultimo)}.`;
+  const nick = new URLSearchParams(location.search).get('nick');
+  if (nick) { $('q').value = nick; buscar(); }
 }).catch(() => { $('msg').textContent = 'No s’han pogut carregar les dades.'; });
 }
 </script>
